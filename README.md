@@ -4,6 +4,8 @@
 
 - `index.html`, `support.html`, `privacy.html` — русская версия
 - `en/index.html`, `en/support.html`, `en/privacy.html` — английская версия
+- `ege/support.html`, `ege/privacy.html` (и `en/ege/…`) — страницы приложения ЕГЭ-2027 (`vyastrebov323/ege_vyastrebov`):
+  на них ссылается «О приложении» и App Store Connect; значок в шапке — `assets/ege-icon-96.png`
 - `assets/try.js` — живое задание на главной: по одному заданию на каждый из семи предметов (ru/en), ответ в клетках
   бланка, проверка и разбор; там же появление карточек при прокрутке
 - `assets/styles.css` — общий стиль: цвета предметов те же, что в приложении (`Subject.colors`), тёмная тема
