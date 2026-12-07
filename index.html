@@ -150,14 +150,20 @@
     <div class="wrap">
       <a class="brand" href="./" aria-label="Hawk Academy — на главную">
         <img src="assets/icon-96.png" alt="" width="34" height="34">
-        Hawk Academy
+        <span class="brand-text">Hawk Academy</span>
       </a>
       <nav class="site-nav" aria-label="Разделы">
         <ul>
-          <li><a href="#subjects">Предметы</a></li>
+          <li class="nav-narrow-hide"><a href="#subjects">Предметы</a></li>
           <li class="nav-optional"><a href="#features">Возможности</a></li>
           <li class="nav-optional"><a href="#faq">Вопросы</a></li>
-          <li><a href="support.html">Поддержка</a></li>
+          <li>
+            <span class="exam-switch" aria-label="Экзамен">
+              <a href="/" aria-current="page" title="ОГЭ-2027 для 9 класса">ОГЭ</a>
+              <a href="/ege/" title="ЕГЭ-2027 для 11 класса">ЕГЭ</a>
+            </span>
+          </li>
+          <li class="nav-narrow-hide"><a href="support.html">Поддержка</a></li>
           <li><a class="lang-switch" href="/en/?lang=en" hreflang="en" lang="en">English</a></li>
         </ul>
       </nav>
@@ -168,7 +174,7 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap">
         <div>
-          <a class="pill" href="#english"><b>Новое</b> Английский: аудирование с записями и устная часть</a>
+          <a class="pill pill-ege" href="/ege/"><b>Новое</b> Готовитесь к ЕГЭ? Тренажёр ЕГЭ-2027 для 11 класса →</a>
           <h1 id="hero-title" class="hero-title">
             <span class="sr-only">Тренажёр ОГЭ-2027 для 9 класса</span>
             <span class="line" aria-hidden="true">Тренажёр</span>
@@ -515,6 +521,11 @@
 
     <section class="section" aria-labelledby="cta-title">
       <div class="wrap">
+        <a class="cross-card cross-gap reveal" href="/ege/">
+          <img src="/assets/ege-icon-96.png" alt="" width="56" height="56">
+          <div><strong>Готовитесь к ЕГЭ?</strong><span>Отдельное приложение ЕГЭ-2027 для 11 класса: семь предметов, профиль и база, пробный вариант с тестовым баллом.</span></div>
+          <span class="btn btn-ghost">Тренажёр ЕГЭ →</span>
+        </a>
         <div class="cta-card reveal">
           <h2 id="cta-title">Остался вопрос, есть идея или нашли ошибку в задании?</h2>
           <p>Напишите нам — ответим и исправим. Школам, репетиторам и партнёрам тоже рады.</p>
@@ -531,6 +542,7 @@
     <div class="wrap">
       <p>© 2026 Hawk Academy. Тренажёр ОГЭ-2027 для 9 класса.</p>
       <ul>
+        <li><a href="/ege/">ЕГЭ-2027</a></li>
         <li><a href="support.html">Поддержка</a></li>
         <li><a href="privacy.html">Политика конфиденциальности</a></li>
         <li><a href="/en/?lang=en" hreflang="en" lang="en">English</a></li>

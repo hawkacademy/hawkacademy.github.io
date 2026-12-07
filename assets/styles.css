@@ -711,3 +711,72 @@ a.store-badge:hover { color: var(--paper); opacity: 0.92; }
 .site-nav a.lang-switch { color: var(--ink); }
 .site-nav a.lang-switch:hover { border-color: var(--ink-soft); }
 .lang-note { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); }
+
+/* ---------- ЕГЭ-2027 (/ege/) и переход между экзаменами ---------- */
+
+/* Цвета разделов ЕГЭ — из приложения «ЕГЭ-2027» (Subject.colors). У обществознания и информатики там свои цвета,
+   поэтому на странице ЕГЭ (body.ege) они переопределены. */
+:root {
+  --math-base: #1867cf;
+  --math-base-g: linear-gradient(135deg, #1a75e8, #29b8ed);
+  --chemistry: #8e2f9e;
+  --chemistry-g: linear-gradient(135deg, #8c339e, #d9599e);
+}
+.ege { --social: #0f7a63; --social-g: linear-gradient(135deg, #12947a, #2ec29e); --informatics: #2c5d8f; --informatics-g: linear-gradient(135deg, #334566, #218ccc); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --math-base: #6cb2ff; --chemistry: #e99cf2; }
+  :root:not([data-theme="light"]) .ege { --social: #4fd3b4; --informatics: #8cc4f5; }
+}
+:root[data-theme="dark"] { --math-base: #6cb2ff; --chemistry: #e99cf2; }
+:root[data-theme="dark"] .ege { --social: #4fd3b4; --informatics: #8cc4f5; }
+[data-subject="math-base"] { --c: var(--math-base); --g: var(--math-base-g); }
+[data-subject="chemistry"] { --c: var(--chemistry); --g: var(--chemistry-g); }
+
+/* переключатель «ОГЭ · ЕГЭ» в шапке */
+.exam-switch { display: inline-flex; padding: 3px; gap: 2px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper-raised); }
+.site-nav .exam-switch a { display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border-radius: 999px; font-weight: 600; font-size: 0.9rem; }
+.site-nav .exam-switch a[aria-current="page"] { background: var(--ink); color: var(--paper); }
+@media (max-width: 520px) {
+  .site-nav .nav-narrow-hide { display: none; }
+}
+
+/* плашка «Готовитесь к ЕГЭ?» / «Ещё в 9 классе?» */
+.pill.pill-ege b { background: var(--chemistry-g); }
+.cross-card {
+  display: grid; gap: 14px; align-items: center; padding: 22px 24px; border-radius: var(--radius-l);
+  background: var(--paper-raised); border: 1px solid var(--line); box-shadow: var(--shadow); text-decoration: none; color: var(--ink);
+}
+@media (min-width: 700px) { .cross-card { grid-template-columns: auto 1fr auto; gap: 20px; } }
+.cross-card:hover { color: var(--ink); box-shadow: var(--shadow-lift); }
+.cross-card img { width: 56px; height: 56px; border-radius: 14px; }
+.cross-card strong { display: block; font: 600 1.15rem/1.3 var(--display); }
+.cross-card span { color: var(--ink-soft); }
+.cross-card .btn { pointer-events: none; }
+
+/* карточка «Правила и формулы на память» */
+.flash { display: grid; gap: 12px; }
+.flash-card {
+  display: grid; gap: 6px; padding: 16px 18px; border-radius: var(--radius-m);
+  background: var(--paper-raised); border: 1px solid var(--line);
+}
+.flash-card small { color: var(--ink-soft); font-size: 0.8rem; }
+.flash-card b { font: 600 1.1rem/1.35 var(--display); }
+
+/* информатика: короткий код */
+.code {
+  margin: 0; padding: 14px 16px; border-radius: var(--radius-m); background: var(--paper-raised); border: 1px solid var(--line);
+  font: 500 0.88rem/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace; white-space: pre; overflow-x: auto; color: var(--ink);
+}
+.code .k { color: var(--c, var(--brand)); font-weight: 700; }
+
+/* тестовый балл в пробном варианте */
+.score-art { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.score-art .from { font: 600 1rem/1 var(--display); color: var(--ink-soft); }
+.score-art .arrow { color: var(--ink-soft); }
+.score-art .to { display: grid; justify-items: center; gap: 4px; font-size: 0.8rem; color: var(--ink-soft); }
+.score-art .to .cells .cell { --size: 40px; }
+.cross-gap { margin-bottom: 28px; }
+/* узкий телефон: в шапке только значок, переключатель экзамена и язык */
+@media (max-width: 440px) {
+  .brand .brand-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}

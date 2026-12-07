@@ -1,4 +1,5 @@
-// Живое задание на главной: по одной задаче на каждый из семи предметов в формате ОГЭ,
+// Живое задание на главной: по одной задаче на каждый из семи предметов в формате ОГЭ
+// (на странице ЕГЭ — задачи из assets/try-ege.js),
 // ответ в клетках бланка, разбор и 📏. Язык берём из <html lang>: русская и английская версии главной.
 (function () {
   "use strict";
@@ -187,7 +188,9 @@
     ru: { ok: "Верно! Так и пишут в бланке.", almost: "Почти!", wrong: "Пока нет. Ответ: ", solved: "Разбор: ", howto: "Как решать: " },
     en: { ok: "Correct! That is exactly how it goes on the answer sheet.", almost: "Almost!", wrong: "Not quite. The answer is ", solved: "Solution: ", howto: "How to solve it: " }
   }[lang];
-  var tasks = lang === "en" ? en : ru;
+  // Другие страницы (ЕГЭ) подкладывают свои задания в window.tryTasks = { ru: {…}, en: {…} } до этого файла.
+  var own = window.tryTasks && window.tryTasks[lang];
+  var tasks = own || (lang === "en" ? en : ru);
 
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
   var numberEl = document.getElementById("task-number");
@@ -199,7 +202,7 @@
   var resultEl = document.getElementById("result");
   if (!form || !input || !cellsEl) return;
 
-  var current = "math";
+  var current = tabs.length ? tabs[0].getAttribute("data-subject") : "math";
   var cells = [];
 
   function buildCells(count) {
@@ -232,8 +235,11 @@
       var on = tab.getAttribute("data-subject") === subject;
       tab.setAttribute("aria-selected", on ? "true" : "false");
       tab.tabIndex = on ? 0 : -1;
-      if (on && tab.scrollIntoView) {
-        try { tab.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (e) { /* старый браузер */ }
+      // Сдвигаем только ряд вкладок, а не страницу: scrollIntoView на телефоне прокручивал всю страницу при загрузке.
+      if (on) {
+        var bar = tab.parentNode, br = bar.getBoundingClientRect(), tr = tab.getBoundingClientRect();
+        if (tr.left < br.left) bar.scrollLeft -= br.left - tr.left + 16;
+        else if (tr.right > br.right) bar.scrollLeft += tr.right - br.right + 16;
       }
     });
     document.getElementById("task").style.setProperty("--subject-color", "var(--" + subject + ")");
