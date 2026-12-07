@@ -732,12 +732,42 @@ a.store-badge:hover { color: var(--paper); opacity: 0.92; }
 [data-subject="math-base"] { --c: var(--math-base); --g: var(--math-base-g); }
 [data-subject="chemistry"] { --c: var(--chemistry); --g: var(--chemistry-g); }
 
-/* переключатель «ОГЭ · ЕГЭ» в шапке */
-.exam-switch { display: inline-flex; padding: 3px; gap: 2px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper-raised); }
-.site-nav .exam-switch a { display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border-radius: 999px; font-weight: 600; font-size: 0.9rem; }
-.site-nav .exam-switch a[aria-current="page"] { background: var(--ink); color: var(--paper); }
-@media (max-width: 520px) {
-  .site-nav .nav-narrow-hide { display: none; }
+/* переключатель экзаменов в шапке — раскрытая книжка: слева ОГЭ, справа ЕГЭ, корешок посередине */
+.exam-book {
+  position: relative; display: inline-flex; margin-right: auto; perspective: 420px;
+  filter: drop-shadow(0 6px 10px rgba(40, 30, 120, 0.16));
+}
+.exam-book::after { /* корешок */
+  content: ""; position: absolute; left: 50%; top: -3px; bottom: -5px; width: 3px; margin-left: -1.5px;
+  border-radius: 2px; background: var(--ink); opacity: 0.55; pointer-events: none;
+}
+.book-page {
+  display: grid; justify-items: center; align-content: center; gap: 1px;
+  min-width: 82px; min-height: 46px; padding: 4px 14px;
+  text-decoration: none; color: var(--ink-soft);
+  background-color: var(--paper-raised);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 9px, var(--grid) 9px 10px);
+  border: 1.5px solid var(--line);
+  box-shadow: 0 3px 0 -1px var(--paper-raised), 0 3px 0 0 var(--line); /* край стопки страниц */
+  transition: transform .2s, background-color .2s, color .2s;
+}
+.book-page b { font: 700 1.05rem/1.1 var(--display); letter-spacing: 0.02em; }
+.book-page small { font-size: 0.72rem; font-weight: 600; opacity: 0.85; }
+.book-oge { border-radius: 12px 3px 3px 12px; border-right: 0; transform-origin: right center; transform: rotateY(14deg); }
+.book-ege { border-radius: 3px 12px 12px 3px; border-left: 0; transform-origin: left center; transform: rotateY(-14deg); }
+a.book-page:hover { color: var(--ink); }
+a.book-oge:hover { transform: rotateY(6deg); }
+a.book-ege:hover { transform: rotateY(-6deg); }
+.book-page[aria-current="page"] { color: #fff; border-color: transparent; background-image: none; }
+.book-oge[aria-current="page"] { background-color: #5b3fd9; background-image: linear-gradient(135deg, #4f5cd9, #7d3aed); }
+.book-ege[aria-current="page"] { background-color: #12947a; background-image: linear-gradient(135deg, #12947a, #2ec29e); }
+a.book-page[aria-current="page"]:hover { color: #fff; }
+@media (prefers-reduced-motion: reduce) { .book-page { transition: none; } }
+@media (max-width: 1020px) { .site-nav .nav-optional { display: none; } }
+@media (max-width: 760px) { .site-nav .nav-narrow-hide { display: none; } }
+@media (max-width: 400px) {
+  .book-page { min-width: 70px; padding: 4px 10px; }
+  .site-header .wrap { gap: 10px; }
 }
 
 /* плашка «Готовитесь к ЕГЭ?» / «Ещё в 9 классе?» */
